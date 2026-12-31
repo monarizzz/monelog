@@ -30,7 +30,7 @@ const BlogDetail = ({ blog, category, blogNavigation }: Props) => {
       </div>
       <div className="gap-4 flex justify-center">
         <div className="min-w-0 lg:max-w-4xl w-full">
-          <div className="min-h-36 rounded-lg bg-zinc-50 p-5">
+          <div className="min-h-36 rounded-lg bg-zinc-50 p-6 md:p-10">
             <div
               className={style.article}
               dangerouslySetInnerHTML={{

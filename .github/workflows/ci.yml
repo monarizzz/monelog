@@ -1,17 +1,86 @@
 name: PR-test
 
-on: [pull_request]
+# pull_request だけだと PR を経由しない push が無チェックで通る。
+# 実際に desgin-renewal へ直コミットされたものが CI ゼロで入っていたため、
+# 統合ブランチへの push でも走らせる。
+# push 側をブランチ限定にしているのは、作業ブランチへの push で
+# pull_request と二重に走らせないため。統合ブランチは PR 経由なら
+# マージコミットの push でしか発火しない。
+on:
+  pull_request:
+  push:
+    branches: [dev, desgin-renewal, release]
 
+# 同一 PR に連続で push した場合、古い run を打ち切る
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# 各ジョブが .github/actions/setup で依存を自分で用意し、ジョブ間に依存関係は作らない。
+# install 専用ジョブを前段に置くと、そこが落ちたときに後続が全てスキップされ
+# 「どこで落ちたか分からない」状態になるため。
 jobs:
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run typecheck
+
+  format:
+    name: Format check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run format:check
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm run lint
+
+  build:
+    name: Next build
+    runs-on: ubuntu-latest
+    # fork からの PR には Actions secrets が渡らず、microCMS クライアントの
+    # 初期化で必ず落ちるため、同一リポジトリ内の PR に限定する。
+    # push イベントでは pull_request が null になり、この比較だけでは常に
+    # false になってビルドが丸ごとスキップされる。push は同一リポジトリの
+    # ブランチへのものしか発火しないので、無条件に許可してよい。
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # ビルド成果物のキャッシュ。ソース or 依存が変わった run では
+      # restore-keys で前回分を復元し、Next.js の差分ビルドを効かせる。
+      - name: Restore Next.js cache
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts', 'tailwind.config.ts', 'postcss.config.mjs') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
+      - run: npm run build
+        env:
+          # generateStaticParams でビルド時に microCMS から記事を取得するため必須
+          API_KEY: ${{ secrets.API_KEY }}
+          DEPLOYMENT_ENVIRONMENTS: ${{ secrets.DEPLOYMENT_ENVIRONMENTS }}
+
+  # release のルールセットが「Run Vitest」という名前のチェックを必須にしている。
+  # ジョブ名を変えたりジョブを止めたりすると、release 宛ての PR が
+  # チェック待ちのままマージできなくなる。
   test:
     name: Run Vitest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci
-      - run: npx tsc --noEmit
-      - run: npx vitest --project node 
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm test

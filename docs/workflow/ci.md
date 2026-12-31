@@ -25,7 +25,7 @@ GitHub Actions のワークフローと、それぞれが動く条件・やる�
 | Run Vitest | `npm test` |
 
 - `Run Vitest` は `release` の必須チェックに指定されている。ジョブ名を変えるときは、リポジトリの ruleset も直す
-- `Next build` は microCMS から記事を取るため、secret の `API_KEY` を使う。fork からの PR には渡らないので動かさない
+- `Next build` は microCMS から記事を取るため、secret の `API_KEY` と `DEPLOYMENT_ENVIRONMENTS` を使う。fork からの PR には渡らないので動かさない
 - `Storybook test` だけ `ubuntu-24.04` で動かす。`ubuntu-latest`（26.04）に Playwright 1.57 が対応していないため
 
 ## 共通の構成
@@ -39,4 +39,4 @@ GitHub Actions のワークフローと、それぞれが動く条件・やる�
 
 - Dependabot が GitHub Actions と npm の依存を毎週確認する（[.github/dependabot.yml](../../.github/dependabot.yml)）。minor / patch は 1 つの PR にまとめ、major は 1 つずつ PR にする
 - 読まれるのは `dev` にある設定だけ
-- Dependabot の PR には Actions の secret が渡らない。`Next build` を通すには、Dependabot 用の secret にも `API_KEY` を登録する
+- Dependabot の PR には Actions の secret が渡らない。`Next build` を通すには、Dependabot 用の secret にも `API_KEY` と `DEPLOYMENT_ENVIRONMENTS` を登録する（2026-12-31 に登録済み）

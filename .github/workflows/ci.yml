@@ -74,17 +74,13 @@ jobs:
           API_KEY: ${{ secrets.API_KEY }}
           DEPLOYMENT_ENVIRONMENTS: ${{ secrets.DEPLOYMENT_ENVIRONMENTS }}
 
-  # NOTE: 一旦停止中。src/**/*.test.ts のテスト自体は存在し全て通る状態のため、
-  #       CI ジョブの整理をするタイミングでコメントアウトを外す。
-  # test:
-  #   name: Run Vitest
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - uses: actions/checkout@v7
-  #     - name: Setup Node.js
-  #       uses: actions/setup-node@v4
-  #       with:
-  #         node-version-file: .nvmrc
-  #         cache: npm
-  #     - run: npm ci
-  #     - run: npm test
+  # release のルールセットが「Run Vitest」という名前のチェックを必須にしている。
+  # ジョブ名を変えたりジョブを止めたりすると、release 宛ての PR が
+  # チェック待ちのままマージできなくなる。
+  test:
+    name: Run Vitest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: npm test

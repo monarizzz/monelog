@@ -137,7 +137,9 @@ jobs:
   # pending のままになるため。
   storybook-test:
     name: Storybook test
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) は今の Playwright 1.57 が未対応で、Chromium を入れられない。
+    # Playwright を上げたら ubuntu-latest に戻す。
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - name: Setup Node.js

@@ -16,7 +16,8 @@ jobs:
     # fork からの PR では GITHUB_TOKEN が読み取り専用になり gh pr edit が必ず落ちる。
     # pull_request_target に切り替えれば書き込めるが、そこまでする必要が無いので
     # 同一リポジトリからの PR だけを対象にして、fork の PR はジョブごとスキップする。
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # bot は assignee にできず必ず落ちるため、Dependabot などの PR も外す。
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.type != 'Bot'
     steps:
       - name: Add author as assignee
         env:

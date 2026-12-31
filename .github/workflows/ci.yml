@@ -19,34 +19,16 @@ concurrency:
 permissions:
   contents: read
 
-# 各ジョブが node_modules を直接キャッシュし、ヒット時は npm ci を丸ごとスキップする。
-# setup-node の cache: npm は ~/.npm(tarball)しか復元せず、node_modules への展開は
-# 毎回走るため、それだけでは npm ci は速くならない(実測 4 分前後)。
-# ジョブ間に依存関係は作らない。install 専用ジョブを前段に置くと、そこが落ちたときに
-# 後続が全てスキップされ「どこで落ちたか分からない」状態になるため。
-#
-# Node のバージョンは全ジョブで .nvmrc を唯一の出典にする。node_modules には
-# ネイティブビルド結果が入りうるため、キャッシュキーにも .nvmrc のハッシュを混ぜ、
-# .nvmrc を上げたらキャッシュが自動で分かれるようにしている。
+# 各ジョブが .github/actions/setup で依存を自分で用意し、ジョブ間に依存関係は作らない。
+# install 専用ジョブを前段に置くと、そこが落ちたときに後続が全てスキップされ
+# 「どこで落ちたか分からない」状態になるため。
 jobs:
   typecheck:
     name: Type check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Restore node_modules
-        id: node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('.nvmrc') }}-node-modules-${{ hashFiles('package-lock.json') }}
-      - if: steps.node-modules.outputs.cache-hit != 'true'
-        run: npm ci
+      - uses: ./.github/actions/setup
       - run: npm run typecheck
 
   format:
@@ -54,19 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Restore node_modules
-        id: node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('.nvmrc') }}-node-modules-${{ hashFiles('package-lock.json') }}
-      - if: steps.node-modules.outputs.cache-hit != 'true'
-        run: npm ci
+      - uses: ./.github/actions/setup
       - run: npm run format:check
 
   lint:
@@ -74,19 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Restore node_modules
-        id: node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('.nvmrc') }}-node-modules-${{ hashFiles('package-lock.json') }}
-      - if: steps.node-modules.outputs.cache-hit != 'true'
-        run: npm ci
+      - uses: ./.github/actions/setup
       - run: npm run lint
 
   build:
@@ -100,23 +58,11 @@ jobs:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Restore node_modules
-        id: node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-${{ hashFiles('.nvmrc') }}-node-modules-${{ hashFiles('package-lock.json') }}
-      - if: steps.node-modules.outputs.cache-hit != 'true'
-        run: npm ci
+      - uses: ./.github/actions/setup
       # ビルド成果物のキャッシュ。ソース or 依存が変わった run では
       # restore-keys で前回分を復元し、Next.js の差分ビルドを効かせる。
       - name: Restore Next.js cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .next/cache
           key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts', 'postcss.config.mjs') }}
@@ -142,24 +88,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Restore node_modules
-        id: node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node24-node-modules-${{ hashFiles('package-lock.json') }}
-      - if: steps.node-modules.outputs.cache-hit != 'true'
-        run: npm ci
+      - uses: ./.github/actions/setup
       # node_modules キャッシュには playwright パッケージしか含まれず、
       # ブラウザ本体 (~/.cache/ms-playwright) は別に復元する必要がある。
       - name: Restore Playwright browsers
         id: playwright
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
@@ -179,17 +113,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Restore node_modules
-        id: node-modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node24-node-modules-${{ hashFiles('package-lock.json') }}
-      - if: steps.node-modules.outputs.cache-hit != 'true'
-        run: npm ci
+      - uses: ./.github/actions/setup
       - run: npm test

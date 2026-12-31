@@ -14,7 +14,10 @@
 
 コミットやレビューなど、開発作業の進め方に関する原則をまとめています。
 
-- [git-commit-principles.md](workflow/git-commit-principles.md) … コミット分割の原則と、履歴を書き換えるときの安全手順
+- [git-commit-principles.md](workflow/git-commit-principles.md) … コミット分割の原則・種別と、履歴を書き換えるときの安全手順
+- [pull-request.md](workflow/pull-request.md) … PR・Issue の件名と本文・ラベル・スクリーンショットの貼り方
+- [ci.md](workflow/ci.md) … CI のワークフローと動く条件・依存の更新
+- [naming.md](workflow/naming.md) … 変数・関数・型・定数の名前の付け方
 
 ## デザイン成果物の場所
 

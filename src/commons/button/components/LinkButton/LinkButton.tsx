@@ -1,9 +1,11 @@
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import Link from "next/link";
+
+import GithubIcon from "./GithubIcon";
 
 const ICONS = {
   "external-link": ExternalLink,
-  github: Github,
+  github: GithubIcon,
 } as const;
 
 type Props = {

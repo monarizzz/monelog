@@ -18,19 +18,19 @@ type Props = {
 const BlogDetail = ({ blog, category, blogNavigation }: Props) => {
   const toc = tocFn(blog.body);
   return (
-    <div className="max-w-7xl px-4 mx-auto">
-      <div className="pb-4 pt-8 w-full">
+    <div className="mx-auto max-w-7xl px-4">
+      <div className="w-full pt-8 pb-4">
         <TagButton category={category} />
-        <div className="mb-16 mt-7 text-xl font-bold text-center">
+        <div className="mt-7 mb-16 text-center text-xl font-bold">
           {blog.title}
         </div>
         <div className="text-sm">
           <PostDate blog={blog} />
         </div>
       </div>
-      <div className="gap-4 flex justify-center">
-        <div className="min-w-0 lg:max-w-4xl w-full">
-          <div className="min-h-36 rounded-lg bg-zinc-50 p-5">
+      <div className="flex justify-center gap-4">
+        <div className="w-full min-w-0 lg:max-w-4xl">
+          <div className="min-h-36 rounded-lg bg-zinc-50 p-6 md:p-10">
             <div
               className={style.article}
               dangerouslySetInnerHTML={{
@@ -50,7 +50,7 @@ const BlogDetail = ({ blog, category, blogNavigation }: Props) => {
             </Link>
           </div>
         </div>
-        <div className="xl:sticky xl:top-4 xl:block xl:h-fit xl:w-64 xl:self-start hidden">
+        <div className="hidden xl:sticky xl:top-4 xl:block xl:h-fit xl:w-64 xl:self-start">
           <Toc toc={toc} />
         </div>
       </div>

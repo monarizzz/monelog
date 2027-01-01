@@ -1,26 +1,15 @@
 name: Setup
-description: Node.js を準備し、node_modules をキャッシュから復元する。ヒットしなければ npm ci する
+description: pnpm と Node.js を準備し、pnpm install する
 
 runs:
   using: composite
   steps:
-    # Node のバージョンは .nvmrc を唯一の出典にする
-    - name: Setup Node.js
-      uses: actions/setup-node@v7
+    # pnpm のバージョンは package.json の packageManager、Node のバージョンは .nvmrc を唯一の出典にする。
+    # node_modules は直接キャッシュしない。pnpm の node_modules はストアへのリンクでできていて、
+    # ストアのキャッシュがあれば展開が速いため
+    - name: Setup pnpm and Node.js
+      uses: pnpm/setup@v3
       with:
         node-version-file: .nvmrc
-        cache: npm
-    # node_modules を直接キャッシュし、ヒット時は npm ci を丸ごとスキップする。
-    # setup-node の cache: npm は ~/.npm(tarball)しか復元せず、node_modules への展開は
-    # 毎回走るため、それだけでは npm ci は速くならない(実測 4 分前後)。
-    # node_modules にはネイティブビルド結果が入りうるため、キーに .nvmrc のハッシュも混ぜ、
-    # .nvmrc を上げたらキャッシュが自動で分かれるようにしている。
-    - name: Restore node_modules
-      id: node-modules
-      uses: actions/cache@v6
-      with:
-        path: node_modules
-        key: ${{ runner.os }}-node-${{ hashFiles('.nvmrc') }}-node-modules-${{ hashFiles('package-lock.json') }}
-    - if: steps.node-modules.outputs.cache-hit != 'true'
-      run: npm ci
-      shell: bash
+        cache: true
+        require-lockfile: true

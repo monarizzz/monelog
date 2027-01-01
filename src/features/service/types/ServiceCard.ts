@@ -8,5 +8,4 @@ export type ServiceList = Service & MicroCMSListContent;
 
 /** 1 行は 1 件または 2 件。3 件以上は表示できないため型で弾く */
 export type ServiceRow =
-  | readonly [ServiceList]
-  | readonly [ServiceList, ServiceList];
+  readonly [ServiceList] | readonly [ServiceList, ServiceList];

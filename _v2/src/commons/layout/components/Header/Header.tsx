@@ -6,10 +6,10 @@ const rightBtn =
 
 const Header = () => {
   return (
-    <div className="pb-1 pt-6 shadow flex w-full justify-between">
+    <div className="flex w-full justify-between pt-6 pb-1 shadow-sm">
       <Link
         href="/"
-        className="text-2xl font-bold text-gray-600 my-auto ml-[3vw]"
+        className="my-auto ml-[3vw] text-2xl font-bold text-gray-600"
       >
         {HEADER.TITLE}
       </Link>

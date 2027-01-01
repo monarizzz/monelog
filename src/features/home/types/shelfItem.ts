@@ -11,5 +11,4 @@ export type ShelfNoteProps = ComponentProps<typeof ShelfNote>;
  * 並び順ごと 1 つの配列で持ちたいので、判別可能なユニオンにした
  */
 export type ShelfItem =
-  | ({ kind: "book" } & ShelfBookProps)
-  | ({ kind: "note" } & ShelfNoteProps);
+  ({ kind: "book" } & ShelfBookProps) | ({ kind: "note" } & ShelfNoteProps);

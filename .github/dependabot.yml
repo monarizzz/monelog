@@ -19,6 +19,18 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # 互いに同じ世代の版を要求し、1 つずつ上げると版が食い違うため、メジャー更新もまとめる。
+      # 複数のグループに当てはまる依存は先に書いたグループに入るので、npm より前に置く
+      storybook-vitest:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+          - "@chromatic-com/storybook"
+          - "eslint-plugin-storybook"
+          - "vitest"
+          - "@vitest/*"
+          # vitest 5 が @types/node 22 以上を要求する
+          - "@types/node"
       # メジャー更新は破壊的変更を含むため、まとめずに 1 つずつ PR にする
       npm:
         patterns: ["*"]
@@ -26,4 +38,7 @@ updates:
     ignore:
       # ESLint が使う typescript-eslint が TypeScript 7 に未対応で、Lint が起動しなくなるため
       - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # next と vite が対応する sass は 1 系だけで、2 系にすると版が食い違うため
+      - dependency-name: sass
         update-types: ["version-update:semver-major"]

@@ -8,7 +8,7 @@ export type Props = {
 
 const TagButton = ({ category, maxLength }: Props) => {
   return (
-    <div className="h-[1.6875rem]">
+    <div className="h-7">
       {category.slice().map((category) => (
         <TagButtonText
           key={category.id}

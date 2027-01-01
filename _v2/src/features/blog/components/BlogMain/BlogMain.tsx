@@ -19,11 +19,11 @@ const items = [{ label: "HOME", href: "/" }];
 const BlogMain = ({ category, categoryWithBlogList }: Props) => {
   const queryId = useSearchParams()?.get("cat") ?? undefined;
   return (
-    <div className="my-5 mx-auto w-4/5">
+    <div className="mx-auto my-5 w-4/5">
       <div className="mt-10">
         <PageBreadcrumb items={items} current={"CATEGORY"} />
       </div>
-      <div className="mb-8 mt-10 text-right">
+      <div className="mt-10 mb-8 text-right">
         <TagButton category={category} />
       </div>
       <CategorizedBlogList

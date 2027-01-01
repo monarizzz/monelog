@@ -6,7 +6,7 @@ GitHub Actions のワークフローと、それぞれが動く条件・やる�
 
 | ワークフロー | やること | 動く条件 |
 | --- | --- | --- |
-| `PR-test`（`ci.yml`） | 下の 6 ジョブ | PR と、`dev`・`desgin-renewal`・`release` への push |
+| `PR-test`（`ci.yml`） | 下の 6 ジョブ | PR と、`dev`・`release` への push |
 | `Assign author` | PR を作った人を担当者にする | PR を開いたとき（fork と bot の PR は除く） |
 | `Claude (@claude メンション)` | `@claude` への応答 | Issue・PR の本文やコメントに `@claude` があるとき |
 | `Claude Code Review` | PR のレビュー | 手動のみ（レビューは Codex に一本化しているため停止中） |
@@ -38,5 +38,5 @@ GitHub Actions のワークフローと、それぞれが動く条件・やる�
 ## 依存の更新
 
 - Dependabot が GitHub Actions と npm の依存を毎週確認する（[.github/dependabot.yml](../../.github/dependabot.yml)）。minor / patch は 1 つの PR にまとめ、major は 1 つずつ PR にする。Storybook と Vitest は版を揃える必要があるため、major もまとめる
-- 読まれるのは `dev` にある設定だけ
+- 読まれるのは `dev` にある設定だけで、更新の PR も `dev` 宛てに作られる。公開中のサイト（`release`）の脆弱性は、`release` 宛ての PR で個別に直す
 - Dependabot の PR には Actions の secret が渡らない。`Next build` を通すには、Dependabot 用の secret にも `API_KEY` と `DEPLOYMENT_ENVIRONMENTS` を登録する（2026-12-31 に登録済み）

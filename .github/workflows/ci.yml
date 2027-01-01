@@ -9,7 +9,7 @@ name: PR-test
 on:
   pull_request:
   push:
-    branches: [dev, desgin-renewal, release]
+    branches: [dev, release]
 
 # 同一 PR に連続で push した場合、古い run を打ち切る
 concurrency:

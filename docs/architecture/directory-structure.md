@@ -137,25 +137,32 @@ features/
 
 #### `/src/infra` - インフラストラクチャ層
 
-外部サービスとの連携やデータアクセス層を管理します。あわせて、**特定の外部ライブラリに依存する薄いラッパー**もここに置きます。
-アプリ側がライブラリの API を直接触らずに済み、差し替え時の影響範囲を `infra/` に閉じられるためです。
+外部サービスとの連携やデータアクセス層を管理します。
 
 ```text
 infra/
-├── microCMS/
-│   ├── api/              # データアクセス関数
-│   ├── schema/           # エンティティ定義
-│   ├── client.ts         # クライアントの取得（getClient）
-│   ├── env.ts            # 環境変数の読み出し
-│   ├── isNotFoundError.ts        # 404 エラーの判定
-│   └── richTextToPlainText.ts    # リッチエディタの HTML を平文に変換
-└── Tailwind/
-    └── cn.ts             # clsx + tailwind-merge のラッパー
+└── microCMS/
+    ├── api/                      # データアクセス関数
+    ├── schema/                   # エンティティ定義
+    ├── client.ts                 # クライアントの取得（getClient）
+    ├── env.ts                    # 環境変数の読み出し
+    ├── isNotFoundError.ts        # 404 エラーの判定
+    └── richTextToPlainText.ts    # リッチエディタの HTML を平文に変換
 ```
 
 `client.ts` は `process.env` を直接読まず、`env.ts` を経由する。未設定のときに、変数名と設定場所を示すエラーで止めるため。
 
-`Tailwind/cn.ts` は表示層向けのユーティリティだが、`clsx` / `tailwind-merge` という外部ライブラリのラッパーであるため `infra/` に配置している。
+#### `/src/libs` - 外部ライブラリのラッパー
+
+**特定の外部ライブラリに依存する薄いラッパー**を置きます。
+アプリ側がライブラリの API を直接触らずに済み、差し替え時の影響範囲を `libs/` に閉じられるためです。
+
+```text
+libs/
+└── Tailwind/
+    └── cn.ts             # clsx + tailwind-merge のラッパー
+```
+
 ライブラリに依存しない純粋なユーティリティは `commons/` 配下の `utils/` に置く。
 
 ### その他の主要ディレクトリ

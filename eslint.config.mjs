@@ -8,7 +8,12 @@ const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
   ...storybook.configs["flat/recommended"],
-  ...tailwind.configs["flat/recommended"],
+  tailwind.configs.recommended,
+  {
+    settings: {
+      tailwindcss: { cssConfigPath: "./src/styles/globals.css" },
+    },
+  },
 ];
 
 export default eslintConfig;

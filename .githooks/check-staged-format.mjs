@@ -40,7 +40,7 @@ if (unformatted.length > 0) {
     [
       "Prettier の整形が崩れているため、コミットを止めました。",
       ...unformatted.map((file) => `  ${file}`),
-      "npm run format で整形し、git add してからコミットしてください。",
+      "pnpm run format で整形し、git add してからコミットしてください。",
     ].join("\n"),
   );
   process.exit(1);

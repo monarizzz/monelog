@@ -9,21 +9,21 @@ type Props = {
 
 const BlogCard = ({ BlogWithPlainText }: Props) => {
   return (
-    <div className="group min-h-44 rounded-md bg-white p-3 shadow hover:-translate-y-1 lg:min-h-52 transition">
+    <div className="group min-h-44 rounded-md bg-white p-3 shadow-sm transition hover:-translate-y-1 lg:min-h-52">
       <div className="mb-2 overflow-hidden">
         {BlogWithPlainText.categories ? (
           <TagButton category={BlogWithPlainText.categories} />
         ) : null}
       </div>
-      <div className="ml-2 mt-3">
+      <div className="mt-3 ml-2">
         <Link href={`/blog/${BlogWithPlainText.id}`}>
-          <p className="mb-2 text-lg font-bold text-black group-hover:text-gray-700 line-clamp-2">
+          <p className="mb-2 line-clamp-2 text-lg font-bold text-black group-hover:text-gray-700">
             {BlogWithPlainText.title}
           </p>
-          <p className="mb-2 text-2xs text-gray-400 block">
+          <p className="mb-2 block text-2xs text-gray-400">
             {relativeDate(BlogWithPlainText.publishedAt)}
           </p>
-          <p className="mt-2 text-xs leading-5 tracking-wide text-gray-500 lg:line-clamp-3 line-clamp-2 break-words">
+          <p className="mt-2 line-clamp-2 text-xs leading-5 tracking-wide wrap-break-word text-gray-500 lg:line-clamp-3">
             {BlogWithPlainText.plainTextBody}
           </p>
         </Link>

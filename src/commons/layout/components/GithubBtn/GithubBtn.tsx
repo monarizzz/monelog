@@ -10,7 +10,7 @@ const GithubBtn = () => {
           alt="github"
           width={40}
           height={40}
-          className="hover:[filter:invert(0.5)]"
+          className="hover:filter-[invert(0.5)]"
         />
       </Link>
     </div>

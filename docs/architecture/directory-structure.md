@@ -85,8 +85,11 @@ commons/ または features/
 ```text
 commons/
 ├── button/               # ボタン関連
+├── constants/            # サイト共通の定数（サイト名など）
 ├── contents/             # 記事一覧などのコンテンツ表示
 ├── contentsDetail/       # コンテンツ詳細表示
+├── date/                 # 日付処理
+├── metadata/             # ページの metadata の組み立て
 ├── navigation/           # ナビゲーション
 ├── other/                # 上記に分類されない共通要素
 ├── profile/              # プロフィール関連
@@ -111,6 +114,9 @@ features/
 │   └── components/
 │       └── articlePage/        # 記事一覧ページのメインコンポーネント
 │                               # ※ 命名例外。本来は ArticlePage/ArticlePage.tsx
+├── home/                       # / (ホーム) ページ専用
+│   └── components/
+│       └── HomePageMain/
 ├── layout/                     # 全ページ共通のレイアウト（配置基準の例外。下記参照）
 │   ├── components/
 │   │   ├── Header/
@@ -118,11 +124,22 @@ features/
 │   │   ├── Footer/
 │   │   └── LayoutMain/
 │   └── constants/
+├── profile/                    # /profile ページ専用
+│   └── components/
+│       └── ProfilePageMain/
 ├── search/                     # /search ページ専用
 │   ├── components/
 │   │   ├── SearchInput/
 │   │   └── SearchPageMain/
 │   └── constants/
+├── service/                    # /service ページ専用
+│   └── components/
+│       ├── ServicePageMain/
+│       └── ServiceDetailMain/
+├── shelf/                      # ホームの本棚
+│   └── components/
+│       ├── ShelfBook/
+│       └── ShelfRow/
 └── tags/                       # /tags ページ専用
     └── components/
         └── TagsPageMain/

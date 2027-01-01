@@ -1,0 +1,5 @@
+# 依存パッケージのインストール時スクリプトの可否。決めていないものがあると pnpm install が失敗する。
+# どちらもビルド済みのバイナリが別パッケージで入り、スクリプト無しで動くため実行しない
+allowBuilds:
+  "@parcel/watcher": false
+  esbuild: false

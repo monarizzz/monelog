@@ -20,8 +20,10 @@ Next.js と microCMS を使用して構築した、技術的な学びやメモ�
 
 2. **依存関係をインストール**
 
+   パッケージマネージャーは [pnpm](https://pnpm.io/ja/installation) を使います。バージョンは `package.json` の `packageManager` で固定しています。
+
    ```bash
-   npm install
+   pnpm install
    ```
 
    コミット時に Prettier の整形を確認する git hook も、ここで有効になります。
@@ -36,7 +38,7 @@ Next.js と microCMS を使用して構築した、技術的な学びやメモ�
 
 4. **開発サーバーを起動**
    ```bash
-   npm run dev
+   pnpm run dev
    ```
    [http://localhost:3000](http://localhost:3000) にアクセスすると、ブログが表示されます。
 

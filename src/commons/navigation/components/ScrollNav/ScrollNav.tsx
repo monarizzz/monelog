@@ -20,7 +20,7 @@ const ScrollNav = () => {
       <button
         type="button"
         onClick={scrollToTop}
-        aria-label="ページの先頭へ戻る"
+        aria-label="TOP（ページの先頭へ戻る）"
         className="font-mono text-sm font-medium tracking-wider text-secondary"
       >
         TOP

@@ -40,7 +40,7 @@
 ## コミット・PR
 
 - コミットする前に [docs/workflow/git-commit-principles.md](docs/workflow/git-commit-principles.md) を読む。1 コミット = 1 コンポーネント / 1 論点
-- コミットする前に `npm run typecheck`・`npm run lint`・`npm run format:check`・`npm test` を通す
+- コミットする前に `pnpm run typecheck`・`pnpm run lint`・`pnpm run format:check`・`pnpm test` を通す
 - PR・Issue を作る前に [docs/workflow/pull-request.md](docs/workflow/pull-request.md) を読む
 - PR でレビューを受けて修正したら、コメントで `@codex` をメンションする
 

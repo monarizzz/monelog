@@ -12,7 +12,7 @@ const LayoutMain = ({ children }: Props) => {
       <Header />
       {children}
       {/* TODO:いつかヘッダーへ移動させる */}
-      <div className="bottom-4 right-4 fixed">
+      <div className="fixed right-4 bottom-4">
         <GithubBtn />
       </div>
     </>

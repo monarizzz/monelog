@@ -21,7 +21,7 @@
 
 ### ビルドが通る単位で切る
 
-- 各コミットの時点で **`npm run typecheck` が通ること**は必須
+- 各コミットの時点で **`pnpm run typecheck` が通ること**は必須
 - 理想は、各コミットを単独でチェックアウトしても CI のジョブ
   （`typecheck` / `format:check` / `lint` / `build` / `test:storybook`）がすべて通ること
 - 理由: `git bisect` で壊れたコミットを特定できるようにするため
@@ -38,8 +38,8 @@
 
 - 生成物は手書きのコードと別のコミットにする。
   例: shadcn CLI が生成したコンポーネント
-- **例外: `package-lock.json` は `package.json` と同じコミットにする。**
-  両者が食い違うと `npm ci` がエラーで止まり、CI の全ジョブが `npm ci` から始まるため、
+- **例外: `pnpm-lock.yaml` は `package.json` と同じコミットにする。**
+  両者が食い違うと `pnpm install` がエラーで止まり、CI の全ジョブが `pnpm install` から始まるため、
   そのコミット単独では検証できなくなる
 - レビュアーは生成物のコミットを読み飛ばせる
 - 生成物だけを差し替えたいとき、手書き部分を巻き込まずに済む
@@ -206,7 +206,7 @@ git diff backup/<name> HEAD    # 差分なしであること
 ```
 
 **差分が出たら中断して調べる。**内容が失われている。
-あわせて、各コミットで `npm run typecheck` が通ることを確かめる。
+あわせて、各コミットで `pnpm run typecheck` が通ることを確かめる。
 
 ### 5. push はユーザーに委ねる
 

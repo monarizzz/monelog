@@ -19,5 +19,5 @@ description: 最新の宛先ブランチから作業ブランチを worktree に
    - `<種別>/<Issue 番号>-<内容>`。種別は [git-commit-principles.md](../../../docs/workflow/git-commit-principles.md#種別) の表から選ぶ
 4. `git fetch --prune` し、本体のルートで `git worktree add .claude/worktrees/<内容> -b <ブランチ名> origin/<base>` を実行する
    - 並行するセッションの変更が混ざらないよう、本体のブランチは切り替えない
-5. worktree の中で `npm ci` を実行する
+5. worktree の中で `pnpm install` を実行する
 6. ブランチ名と worktree の場所を返す。以降の作業はその worktree で行う

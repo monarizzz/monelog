@@ -27,18 +27,29 @@ Next.js のファイルベースルーティングに従ったページ定義で
 
 ```text
 app/
-├── _styles/              # グローバルCSS・デザイントークン
+├── _styles/              # グローバルCSS・デザイントークン・フォント
+│   ├── fonts.ts
 │   ├── globals.css
 │   └── tokens.css
+├── (home)/               # ホームページ（ルートグループ。URL は /）
+│   ├── layout.tsx
+│   └── page.tsx
 ├── article/              # 記事ページ
 ├── tags/                 # タグごとの記事ページ
 ├── service/              # サービスページ
 ├── profile/              # プロフィールページ
 ├── search/               # 検索ページ
+├── error.tsx             # エラーページ
+├── global-error.tsx      # ルートの layout.tsx ごと落ちたときのエラーページ
 ├── layout.tsx
 ├── not-found.tsx         # 404エラーページ
-└── page.tsx              # ホームページ
+├── opengraph-image.tsx   # 既定の OGP 画像
+├── robots.ts             # robots.txt
+└── sitemap.ts            # sitemap.xml
 ```
+
+`(home)` のように括弧で囲んだディレクトリはルートグループで、URL には含まれない。
+ホームは `app/page.tsx` ではなく `app/(home)/page.tsx` にある。
 
 #### `/src/commons`、`/src/features` - 共通ディレクトリ構造
 
@@ -74,8 +85,11 @@ commons/ または features/
 ```text
 commons/
 ├── button/               # ボタン関連
+├── constants/            # サイト共通の定数（サイト名など）
 ├── contents/             # 記事一覧などのコンテンツ表示
 ├── contentsDetail/       # コンテンツ詳細表示
+├── date/                 # 日付処理
+├── metadata/             # ページの metadata の組み立て
 ├── navigation/           # ナビゲーション
 ├── other/                # 上記に分類されない共通要素
 ├── profile/              # プロフィール関連
@@ -100,6 +114,9 @@ features/
 │   └── components/
 │       └── articlePage/        # 記事一覧ページのメインコンポーネント
 │                               # ※ 命名例外。本来は ArticlePage/ArticlePage.tsx
+├── home/                       # / (ホーム) ページ専用
+│   └── components/
+│       └── HomePageMain/
 ├── layout/                     # 全ページ共通のレイアウト（配置基準の例外。下記参照）
 │   ├── components/
 │   │   ├── Header/
@@ -107,11 +124,22 @@ features/
 │   │   ├── Footer/
 │   │   └── LayoutMain/
 │   └── constants/
+├── profile/                    # /profile ページ専用
+│   └── components/
+│       └── ProfilePageMain/
 ├── search/                     # /search ページ専用
 │   ├── components/
 │   │   ├── SearchInput/
 │   │   └── SearchPageMain/
 │   └── constants/
+├── service/                    # /service ページ専用
+│   └── components/
+│       ├── ServicePageMain/
+│       └── ServiceDetailMain/
+├── shelf/                      # ホームの本棚
+│   └── components/
+│       ├── ShelfBook/
+│       └── ShelfRow/
 └── tags/                       # /tags ページ専用
     └── components/
         └── TagsPageMain/
@@ -126,20 +154,32 @@ features/
 
 #### `/src/infra` - インフラストラクチャ層
 
-外部サービスとの連携やデータアクセス層を管理します。あわせて、**特定の外部ライブラリに依存する薄いラッパー**もここに置きます。
-アプリ側がライブラリの API を直接触らずに済み、差し替え時の影響範囲を `infra/` に閉じられるためです。
+外部サービスとの連携やデータアクセス層を管理します。
 
 ```text
 infra/
-├── microCMS/
-│   ├── api/              # データアクセス関数
-│   ├── schema/           # エンティティ定義
-│   └── client.ts
+└── microCMS/
+    ├── api/                      # データアクセス関数
+    ├── schema/                   # エンティティ定義
+    ├── client.ts                 # クライアントの取得（getClient）
+    ├── env.ts                    # 環境変数の読み出し
+    ├── isNotFoundError.ts        # 404 エラーの判定
+    └── richTextToPlainText.ts    # リッチエディタの HTML を平文に変換
+```
+
+`client.ts` は `process.env` を直接読まず、`env.ts` を経由する。未設定のときに、変数名と設定場所を示すエラーで止めるため。
+
+#### `/src/libs` - 外部ライブラリのラッパー
+
+**特定の外部ライブラリに依存する薄いラッパー**を置きます。
+アプリ側がライブラリの API を直接触らずに済み、差し替え時の影響範囲を `libs/` に閉じられるためです。
+
+```text
+libs/
 └── Tailwind/
     └── cn.ts             # clsx + tailwind-merge のラッパー
 ```
 
-`Tailwind/cn.ts` は表示層向けのユーティリティだが、`clsx` / `tailwind-merge` という外部ライブラリのラッパーであるため `infra/` に配置している。
 ライブラリに依存しない純粋なユーティリティは `commons/` 配下の `utils/` に置く。
 
 ### その他の主要ディレクトリ

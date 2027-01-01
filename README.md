@@ -24,6 +24,8 @@ Next.js と microCMS を使用して構築した、技術的な学びやメモ�
    npm install
    ```
 
+   コミット時に Prettier の整形を確認する git hook も、ここで有効になります。
+
 3. **環境変数を設定**
    `.env.local.example` ファイルを参考に `.env.local` ファイルを作成し、microCMS の API キーなどを設定してください。
 

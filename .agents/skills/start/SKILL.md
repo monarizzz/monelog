@@ -14,7 +14,7 @@ description: 最新の宛先ブランチから作業ブランチを worktree に
    - 見つからず、単発の修正でもなければ、先に `/issue` の手順で Issue を作る
    - 「決めること」に決まっていない項目があれば、作業の前にユーザーに確認する
 2. 起点のブランチ（`<base>`）を決める
-   - デザインリニューアルの作業は `desgin-renewal`。公開中のサイトの修正など、それ以外に見えるときはユーザーに確認する
+   - `dev`。公開中のサイトの修正に見えるときは、`release` から切ってよいかユーザーに確認する
 3. ブランチ名を決める
    - `<種別>/<Issue 番号>-<内容>`。種別は [git-commit-principles.md](../../../docs/workflow/git-commit-principles.md#種別) の表から選ぶ
 4. `git fetch --prune` し、本体のルートで `git worktree add .claude/worktrees/<内容> -b <ブランチ名> origin/<base>` を実行する

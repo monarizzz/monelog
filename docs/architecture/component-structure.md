@@ -80,10 +80,10 @@ export default Component;
 
 ### 条件によるスタイル切り替え
 
-**`cn()`（`@/infra/Tailwind/cn`）を使う**
+**`cn()`（`@/libs/Tailwind/cn`）を使う**
 
 ```tsx
-import { cn } from "@/infra/Tailwind/cn";
+import { cn } from "@/libs/Tailwind/cn";
 
 <Link
   className={cn(

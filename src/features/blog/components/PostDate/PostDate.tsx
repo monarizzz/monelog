@@ -1,7 +1,7 @@
-import dayjs from "dayjs";
 import { SVG_UPDATE } from "@/libs/utils/blog/update";
 import { Blog } from "@/libs/schema/contents/Blog/blog";
 import Image from "next/image";
+import formatJstDateTime from "../../utils/formatJstDateTime";
 
 type Props = {
   blog: Blog;
@@ -10,7 +10,7 @@ type Props = {
 const PostDate = ({ blog }: Props) => {
   return (
     <div className="flex justify-end gap-3 text-sm text-gray-400">
-      <p>{dayjs(blog.publishedAt).format("YYYY/MM/DD HH:mm")}</p>
+      <p>{formatJstDateTime(blog.publishedAt)}</p>
       {blog.publishedAt !== blog.revisedAt && (
         <div className="flex">
           {/* TODO:svgの色をあわせる */}
@@ -21,7 +21,7 @@ const PostDate = ({ blog }: Props) => {
             height={15}
             className="mr-1"
           />
-          <p>{dayjs(blog.revisedAt).format("YYYY/MM/DD HH:mm")}</p>
+          <p>{formatJstDateTime(blog.revisedAt)}</p>
         </div>
       )}
     </div>

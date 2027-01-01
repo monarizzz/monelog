@@ -4,15 +4,15 @@
 
 ## プロジェクト全体構造
 
-```
+```text
 blog_microcms_pages/
-├── docs/                    # プロジェクトドキュメント
 ├── design/                  # デザインに関するファイル
+├── docs/                    # プロジェクトドキュメント
 ├── public/                  # Next.jsの静的ファイル
 ├── src/                     # ソースコード（メインディレクトリ）
-├── package.json            # パッケージ依存関係
-├── README.md               # プロジェクト概要
-└── tsconfig.json           # TypeScript設定
+├── package.json             # パッケージ依存関係
+├── README.md                # プロジェクト概要
+└── tsconfig.json            # TypeScript設定
 ```
 
 ## 主要ディレクトリ詳細
@@ -21,18 +21,48 @@ blog_microcms_pages/
 
 アプリケーションのメインソースコードを格納するディレクトリです。
 
-#### `/src/commons`、`/src/features`、`/src/libs` - 共通ディレクトリ構造
+#### `/src/app` - Next.js ページ
 
-**`/src/commons`、`/src/features`、`/src/libs`は同じディレクトリ構造を持ちます。**
+Next.js のファイルベースルーティングに従ったページ定義です。
+
+```text
+app/
+├── _styles/              # グローバルCSS・デザイントークン・フォント
+│   ├── fonts.ts
+│   ├── globals.css
+│   └── tokens.css
+├── (home)/               # ホームページ（ルートグループ。URL は /）
+│   ├── layout.tsx
+│   └── page.tsx
+├── article/              # 記事ページ
+├── tags/                 # タグごとの記事ページ
+├── service/              # サービスページ
+├── profile/              # プロフィールページ
+├── search/               # 検索ページ
+├── error.tsx             # エラーページ
+├── global-error.tsx      # ルートの layout.tsx ごと落ちたときのエラーページ
+├── layout.tsx
+├── not-found.tsx         # 404エラーページ
+├── opengraph-image.tsx   # 既定の OGP 画像
+├── robots.ts             # robots.txt
+└── sitemap.ts            # sitemap.xml
+```
+
+`(home)` のように括弧で囲んだディレクトリはルートグループで、URL には含まれない。
+ホームは `app/page.tsx` ではなく `app/(home)/page.tsx` にある。
+
+#### `/src/commons`、`/src/features` - 共通ディレクトリ構造
+
+**`/src/commons`、`/src/features`は同じディレクトリ構造を持ちます。**
 違いは「利用目的と範囲」であり、内部構造は統一されています。
 
 ##### 共通のディレクトリ構造
 
-3 つのディレクトリすべてが以下の統一された構造を持ちます：
+どちらのディレクトリも以下の統一された構造を持ちます：
 
-```
-commons/ または features/ または libs/
-├── [機能名 or ライブラリ名]/
+```text
+commons/ または features/
+├── [機能名]/
 │   ├── components/      # React コンポーネント（[詳細なコンポーネント構造ルール](./component-structure.md)）
 │   ├── hooks/           # カスタムフック
 │   ├── types/           # TypeScript 型定義
@@ -52,11 +82,18 @@ commons/ または features/ または libs/
 
 **具体例:**
 
-```
+```text
 commons/
-├── date/                 # 日付処理関連
-├── layout/               # レイアウト関連
-└── ... (その他多数)      # 必要に応じて追加・削除される
+├── button/               # ボタン関連
+├── constants/            # サイト共通の定数（サイト名など）
+├── contents/             # 記事一覧などのコンテンツ表示
+├── contentsDetail/       # コンテンツ詳細表示
+├── date/                 # 日付処理
+├── metadata/             # ページの metadata の組み立て
+├── navigation/           # ナビゲーション
+├── other/                # 上記に分類されない共通要素
+├── profile/              # プロフィール関連
+└── service/              # サービス関連
 ```
 
 ##### `/src/features` - 特定ページ専用ファイル
@@ -71,63 +108,79 @@ commons/
 
 **具体例:**
 
-```
+```text
 features/
-├── blog/            # /blog/[slug] ページ専用
+├── article/                    # /article 一覧ページ専用
+│   └── components/
+│       └── articlePage/        # 記事一覧ページのメインコンポーネント
+│                               # ※ 命名例外。本来は ArticlePage/ArticlePage.tsx
+├── home/                       # / (ホーム) ページ専用
+│   └── components/
+│       └── HomePageMain/
+├── layout/                     # 全ページ共通のレイアウト（配置基準の例外。下記参照）
 │   ├── components/
-│   │   ├── Toc/        # 記事ページの目次コンポーネント
-│   │   ├── PostDate/   # 記事ページの投稿日表示
-│   │   ├── PageNav/    # 記事ページのページナビゲーション
-│   │   └── BlogPageMain/  # 記事ページのメインコンポーネント
-│   └── utils/
-│       └── pageNavList.ts    # 記事ページのナビゲーションリスト生成
-└── home/               # / (ホーム) ページ専用
-    └── components/     # ホームページ専用コンポーネント
+│   │   ├── Header/
+│   │   ├── GlobalNav/
+│   │   ├── Footer/
+│   │   └── LayoutMain/
+│   └── constants/
+├── profile/                    # /profile ページ専用
+│   └── components/
+│       └── ProfilePageMain/
+├── search/                     # /search ページ専用
+│   ├── components/
+│   │   ├── SearchInput/
+│   │   └── SearchPageMain/
+│   └── constants/
+├── service/                    # /service ページ専用
+│   └── components/
+│       ├── ServicePageMain/
+│       └── ServiceDetailMain/
+├── shelf/                      # ホームの本棚
+│   └── components/
+│       ├── ShelfBook/
+│       └── ShelfRow/
+└── tags/                       # /tags ページ専用
+    └── components/
+        └── TagsPageMain/
 ```
 
-##### `/src/libs` - 外部ライブラリの設定、拡張、カスタマイズ
+**例外:**
 
-**外部ライブラリの設定、拡張、カスタマイズ**を格納します。
-
-**配置基準:**
-
-- 外部ライブラリの初期化設定
-- ライブラリ固有のカスタムコンポーネント・フック
-- ライブラリのラッパー関数やヘルパー
-
-**具体例:**
-
-```
-libs/
-└── microCMS/           # microCMS クライアント設定・拡張
-    └── utils/
-        └── client.ts   # microCMS クライアント初期化
-```
+- `layout/` は全ページ共通のレイアウト（`Header` / `GlobalNav` / `Footer` / `LayoutMain`）で、上記の配置基準には当てはまらない。
+  ページ横断だが再利用可能なドメインロジックでもないため、`commons/` ではなく `features/` に置いている
+- `article/components/articlePage/` は先頭小文字で、[component-structure.md](./component-structure.md) の PascalCase ルールに反する既知の例外。
+  新規実装ではこの例に倣わず `ArticlePage/ArticlePage.tsx` とすること
 
 #### `/src/infra` - インフラストラクチャ層
 
 外部サービスとの連携やデータアクセス層を管理します。
 
-```
+```text
 infra/
-├── microCMS/           # Contentful CMS 連携
-│   ├── api/              # API エンドポイント定義
-│   ├── entities/         # エンティティ定義
-│   └── repositories/     # データアクセス関数（機能別整理）
+└── microCMS/
+    ├── api/                      # データアクセス関数
+    ├── schema/                   # エンティティ定義
+    ├── client.ts                 # クライアントの取得（getClient）
+    ├── env.ts                    # 環境変数の読み出し
+    ├── isNotFoundError.ts        # 404 エラーの判定
+    └── richTextToPlainText.ts    # リッチエディタの HTML を平文に変換
 ```
 
-#### `/src/pages` - Next.js ページ
+`client.ts` は `process.env` を直接読まず、`env.ts` を経由する。未設定のときに、変数名と設定場所を示すエラーで止めるため。
 
-Next.js のファイルベースルーティングに従ったページ定義です。
+#### `/src/libs` - 外部ライブラリのラッパー
 
+**特定の外部ライブラリに依存する薄いラッパー**を置きます。
+アプリ側がライブラリの API を直接触らずに済み、差し替え時の影響範囲を `libs/` に閉じられるためです。
+
+```text
+libs/
+└── Tailwind/
+    └── cn.ts             # clsx + tailwind-merge のラッパー
 ```
-pages/
-├── blog/              # 記事ページ
-├── api/                  # API ルート
-├── _app.tsx              # アプリケーションルート
-├── 404.tsx               # 404エラーページ
-└── index.tsx             # ホームページ
-```
+
+ライブラリに依存しない純粋なユーティリティは `commons/` 配下の `utils/` に置く。
 
 ### その他の主要ディレクトリ
 
@@ -135,18 +188,21 @@ pages/
 
 プロジェクト関連のドキュメントを格納します。
 
-```
+```text
 docs/
-└── architecture/         # アーキテクチャドキュメント
-    ├── README.md         # アーキテクチャ概要
-    └── directory-structure.md    # ディレクトリ構造（このドキュメント）
+├── README.md                     # ドキュメント全体の入口
+└── architecture/                 # アーキテクチャドキュメント
+    ├── directory-structure.md    # ディレクトリ構造（このドキュメント）
+    ├── component-structure.md    # コンポーネント構造ルール
+    └── data-model.md             # データモデル
 ```
 
 #### `/public` - 静的ファイル
 
 Next.js の静的ファイル配信用ディレクトリです。
 
-```
+```text
 public/
-└── favicon.ico           # ファビコン
+├── favicon.ico           # ファビコン
+└── *.svg                 # アイコン類（arrow / callout / home / update など）
 ```

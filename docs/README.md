@@ -10,6 +10,15 @@
 - [component-structure.md](architecture/component-structure.md) … コンポーネント設計（作成中）
 - [data-model.md](architecture/data-model.md) … microCMS コンテンツモデル（API・フィールド定義）
 
+## workflow/ — 開発の進め方
+
+コミットやレビューなど、開発作業の進め方に関する原則をまとめています。
+
+- [git-commit-principles.md](workflow/git-commit-principles.md) … コミット分割の原則・種別と、履歴を書き換えるときの安全手順
+- [pull-request.md](workflow/pull-request.md) … PR・Issue の件名と本文・ラベル・スクリーンショットの貼り方
+- [ci.md](workflow/ci.md) … CI のワークフローと動く条件・依存の更新
+- [naming.md](workflow/naming.md) … 変数・関数・型・定数の名前の付け方
+
 ## デザイン成果物の場所
 
 UI・デザイントークン・生成プロンプトなどのビジュアル成果物は [`../design/`](../design/) にあります。**最新は番号が最も大きいバージョンディレクトリ**（`design/v3/` など）を参照してください。詳細は [design/README.md](../design/README.md) を見てください。

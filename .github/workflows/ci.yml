@@ -9,7 +9,7 @@ name: PR-test
 on:
   pull_request:
   push:
-    branches: [dev, desgin-renewal, release]
+    branches: [dev, release]
 
 # 同一 PR に連続で push した場合、古い run を打ち切る
 concurrency:
@@ -71,9 +71,41 @@ jobs:
       - run: pnpm run build
         env:
           # generateStaticParams でビルド時に microCMS から記事を取得するため必須
-          API_KEY: ${{ secrets.API_KEY }}
+          # サービスドメインは秘匿情報ではない（以前は client.ts に直書きしていた）ため
+          # secret にせず値を書く。API キーは既存の secret API_KEY をそのまま渡す。
+          MICROCMS_SERVICE_DOMAIN: 1sdrqfaqhy
+          MICROCMS_API_KEY: ${{ secrets.API_KEY }}
           DEPLOYMENT_ENVIRONMENTS: ${{ secrets.DEPLOYMENT_ENVIRONMENTS }}
 
+  # Playwright の Chromium を落とす必要があり実行時間が伸びるため、他のチェックとは
+  # 別ジョブに分離している。paths フィルタで src/** 変更時のみに絞る案は採らない。
+  # workflow 単位でしか指定できず、必須チェックにした場合に対象外の PR で永遠に
+  # pending のままになるため。
+  storybook-test:
+    name: Storybook test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # pnpm のストアのキャッシュには playwright パッケージしか含まれず、
+      # ブラウザ本体 (~/.cache/ms-playwright) は別に復元する必要がある。
+      - name: Restore Playwright browsers
+        id: playwright
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+      - if: steps.playwright.outputs.cache-hit != 'true'
+        run: pnpm exec playwright install --with-deps chromium
+      # キャッシュヒット時はブラウザ本体だけ復元され、OS 側の依存ライブラリが
+      # 入らないため、そこだけ別途入れる。
+      - if: steps.playwright.outputs.cache-hit == 'true'
+        run: pnpm exec playwright install-deps chromium
+      - run: pnpm run test:storybook
+
+  # 上の storybook-test とは別物で、こちらは vitest の node プロジェクト
+  # (src/**/*.test.ts) を対象にする。該当ファイルが 0 件になると vitest が
+  # 「テストが 1 件も無い」として exit 1 で落ちる点に注意。
   # release のルールセットが「Run Vitest」という名前のチェックを必須にしている。
   # ジョブ名を変えたりジョブを止めたりすると、release 宛ての PR が
   # チェック待ちのままマージできなくなる。

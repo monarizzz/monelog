@@ -52,23 +52,23 @@ Next.js と microCMS を使用して構築した、技術的な学びやメモ�
    ```
    [http://localhost:3000](http://localhost:3000) にアクセスすると、ブログが表示されます。
 
-## npm scripts
+## スクリプト
 
 | コマンド                  | 内容                                                   |
 | ------------------------- | ------------------------------------------------------ |
-| `npm run dev`             | 開発サーバーを起動                                     |
-| `npm run build`           | 本番ビルド                                             |
-| `npm start`               | ビルド済みの成果物を起動                               |
-| `npm run typecheck`       | TypeScript の型チェック (`tsc --noEmit`)               |
-| `npm run lint`            | ESLint                                                 |
-| `npm run format`          | Prettier で整形                                        |
-| `npm run format:check`    | Prettier の差分チェック（整形はしない）                |
-| `npm run test`            | Vitest（node 環境のテスト）                            |
-| `npm run test:storybook`  | Storybook のストーリーをテストとして実行               |
-| `npm run storybook`       | Storybook を起動（http://localhost:6006）              |
-| `npm run build-storybook` | Storybook を静的ビルド                                 |
+| `pnpm run dev`            | 開発サーバーを起動                                     |
+| `pnpm run build`          | 本番ビルド                                             |
+| `pnpm start`              | ビルド済みの成果物を起動                               |
+| `pnpm run typecheck`      | TypeScript の型チェック (`tsc --noEmit`)               |
+| `pnpm run lint`           | ESLint                                                 |
+| `pnpm run format`         | Prettier で整形                                        |
+| `pnpm run format:check`   | Prettier の差分チェック（整形はしない）                |
+| `pnpm run test`           | Vitest（node 環境のテスト）                            |
+| `pnpm run test:storybook` | Storybook のストーリーをテストとして実行               |
+| `pnpm run storybook`      | Storybook を起動（http://localhost:6006）              |
+| `pnpm run build-storybook` | Storybook を静的ビルド                                 |
 
-コミット前は `npm run typecheck` / `npm run lint` / `npm run format:check` を通してください。
+コミット前は `pnpm run typecheck` / `pnpm run lint` / `pnpm run format:check` を通してください。
 
 ## ディレクトリ構成
 

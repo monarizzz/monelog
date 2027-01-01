@@ -13,7 +13,7 @@ description: 現在のブランチから desgin-renewal 宛て（公開中のサ
 2. 宛先（`<base>`）を決める。ブランチを切った起点と同じにする
 3. 差分とコミット履歴を確認する
    - `git fetch` のうえ `git log --oneline origin/<base>..HEAD` と `git diff origin/<base>...HEAD`
-4. `npm run typecheck`・`npm run lint`・`npm run format:check`・`npm test` を通す
+4. `pnpm run typecheck`・`pnpm run lint`・`pnpm run format:check`・`pnpm test` を通す
 5. 未 push のコミットがあれば `git push -u origin HEAD`
    - この Skill を呼ばれたこと、または「PR 作って」と頼まれたことを、push の指示とみなす。force push はしない
 6. 関連 Issue を特定する

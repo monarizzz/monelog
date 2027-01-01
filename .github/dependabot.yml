@@ -19,6 +19,18 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # 互いに同じ世代の版を要求し、1 つずつ上げると npm ci が ERESOLVE で落ちるため、メジャー更新もまとめる。
+      # 複数のグループに当てはまる依存は先に書いたグループに入るので、npm より前に置く
+      storybook-vitest:
+        patterns:
+          - "storybook"
+          - "@storybook/*"
+          - "@chromatic-com/storybook"
+          - "eslint-plugin-storybook"
+          - "vitest"
+          - "@vitest/*"
+          # vitest 5 が @types/node 22 以上を要求する
+          - "@types/node"
       # メジャー更新は破壊的変更を含むため、まとめずに 1 つずつ PR にする
       npm:
         patterns: ["*"]

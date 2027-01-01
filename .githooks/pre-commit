@@ -1,0 +1,4 @@
+#!/bin/sh
+# SourceTree などの GUI は PATH を引き継がず node を見つけられないため、Homebrew の場所を足す
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+exec node .githooks/check-staged-format.mjs

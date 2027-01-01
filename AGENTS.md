@@ -19,8 +19,10 @@
 
 ## ブランチ
 
-- デザインリニューアルの作業は `desgin-renewal` から切り、PR も `desgin-renewal` 宛てに作る。`dev` ではない
-  （`desgin` は既存のスペルミスだが、リネームせずそのまま使う）
+- 作業は `dev` から切り、PR も `dev` 宛てに作る。デザインリニューアルもここで進める
+- 公開中のサイトは `release` から出る。リニューアルを公開するまで、`dev` を `release` にマージしない
+- 公開中のサイトの修正は、表示が壊れる不具合と脆弱性だけにする。`release` から切り、PR も `release` 宛てに作る
+  - `release` の修正は `dev` にマージしない。新しい画面にも必要なら、`dev` 宛ての PR を別に作る
 - ブランチ名は `<種別>/<Issue 番号>-<内容>`（例: `fix/389-contents-row-jst-date`）。種別は [コミットと同じ](docs/workflow/git-commit-principles.md#種別)
 
 ## 何をどこに書くか

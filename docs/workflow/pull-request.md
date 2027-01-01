@@ -42,10 +42,10 @@ PR 本文の「関連 Issue」節に書く。
 - 関連するだけの Issue: `Refs #123`
 - 対応する Issue が無い: 「なし」
 
-`Close` で自動的に閉じるのは、宛先がデフォルトブランチ（`dev`）の PR だけ。`desgin-renewal` 宛ての PR では、マージ後に手で閉じる。`dev` 宛てでは `gh issue close` を重ねて実行しない。
+`Close` で自動的に閉じるのは、宛先がデフォルトブランチ（`dev`）の PR だけ。`release` 宛ての PR では、マージ後に手で閉じる。`dev` 宛てでは `gh issue close` を重ねて実行しない。
 
 ```bash
-gh issue close 123 --comment 'PR #124 で対応（desgin-renewal へマージ）'
+gh issue close 123 --comment 'PR #124 で対応（release へマージ）'
 ```
 
 ## スクリーンショット

@@ -1,6 +1,6 @@
 ---
 name: pr
-description: 現在のブランチから desgin-renewal 宛て（公開中のサイトの修正なら dev 宛て）の PR を、docs/workflow/pull-request.md とテンプレートに沿って作成・更新する。「PR 作って」と頼まれたときや、Issue の解決で PR を作るときに使う
+description: 現在のブランチから dev 宛て（公開中のサイトの修正なら release 宛て）の PR を、docs/workflow/pull-request.md とテンプレートに沿って作成・更新する。「PR 作って」と頼まれたときや、Issue の解決で PR を作るときに使う
 ---
 
 # /pr
